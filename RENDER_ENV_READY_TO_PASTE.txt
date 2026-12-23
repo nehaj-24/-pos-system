@@ -1,0 +1,206 @@
+==============================================================================
+20 ENVIRONMENT VARIABLES - READY TO PASTE INTO RENDER DASHBOARD
+==============================================================================
+
+INSTRUCTIONS:
+1. Go to: https://render.com/dashboard
+2. Click on Web Service: "pos-backend"
+3. Go to: Environment tab (on left sidebar)
+4. For each line below:
+   - Copy the text between the first "=" and second "=" (the KEY)
+   - Paste in the left field (green field)
+   - Copy the VALUE (everything after "VALUE: ")
+   - Paste in the right field
+5. Click "Save" at bottom
+6. Render auto-deploys (2-3 min)
+
+==============================================================================
+DATABASE VARIABLES (you need to provide your MySQL credentials)
+==============================================================================
+
+Replace [MYSQL_HOST], [MYSQL_USER], [MYSQL_PASSWORD] with YOUR values
+
+KEY: DB_HOST = VALUE: [MYSQL_HOST]
+Example: db.planetscale.com or aws-rds-endpoint.amazonaws.com or localhost
+
+KEY: DB_PORT = VALUE: 3306
+
+KEY: DB_NAME = VALUE: nehapos_shops
+
+KEY: DB_USERNAME = VALUE: [MYSQL_USER]
+Example: root or admin
+
+KEY: DB_PASSWORD = VALUE: [MYSQL_PASSWORD]
+Example: your_actual_database_password
+
+==============================================================================
+SERVER CONFIGURATION (copy exactly)
+==============================================================================
+
+KEY: PORT = VALUE: 5000
+
+KEY: SPRING_PROFILES_ACTIVE = VALUE: prod
+
+==============================================================================
+JWT SECURITY (pre-generated random strings)
+==============================================================================
+
+KEY: JWT_SECRET = VALUE: 7f8a9c2e1d4b6f3a9e2c5d8a1b4c7f0e9d2a5c8b1e4f7a0d3c6f9a2e5b8c1d4f
+
+KEY: JWT_EXPIRATION_MS = VALUE: 86400000
+
+==============================================================================
+FRONTEND URLs (use these placeholders, update in Phase 4)
+==============================================================================
+
+For now, copy exactly. After frontend deploys, replace [FRONTEND_URL] with your actual frontend URL
+(Example: https://pos-frontend-abc123.onrender.com)
+
+KEY: FRONTEND_URL = VALUE: https://pos-frontend-abc123.onrender.com
+
+KEY: FRONTEND_RESET_URL = VALUE: https://pos-frontend-abc123.onrender.com/auth/reset-password?token=
+
+KEY: CORS_ALLOWED_ORIGINS = VALUE: https://pos-frontend-abc123.onrender.com
+
+==============================================================================
+RAZORPAY PAYMENTS (you provided - copy exactly)
+==============================================================================
+
+KEY: RAZORPAY_API_KEY = VALUE: rzp_test_TixyEprSNfs4Y9
+
+KEY: RAZORPAY_API_SECRET = VALUE: XE3W9O2luow7ubc22uueUHRD
+
+KEY: RAZORPAY_WEBHOOK_SECRET = VALUE: 9e3c5a7f1b4d8e2a6c9f0d3e7a1c5b8f2e4a9c6d1f3b7a0e2d5c8f1a4e7b0d9c
+
+==============================================================================
+GEMINI AI (you provided - copy exactly)
+==============================================================================
+
+KEY: GEMINI_API_KEY = VALUE: AQ.AbRNRLJNTNAP-9qeQ8Pyb6-1RCPNqWux9h7lHDufflTIqNnlKQ
+
+KEY: GEMINI_MODEL = VALUE: gemini-1.5-flash
+
+==============================================================================
+EMAIL / SMTP (Gmail - you provided)
+==============================================================================
+
+KEY: MAIL_HOST = VALUE: smtp.gmail.com
+
+KEY: MAIL_PORT = VALUE: 587
+
+KEY: MAIL_USERNAME = VALUE: prashanthrao115@gmail.com
+
+KEY: MAIL_PASSWORD = VALUE: [GMAIL_APP_PASSWORD]
+Get this from: https://myaccount.google.com/security → App passwords
+(It's a 16-character password, looks like: xxxx xxxx xxxx xxxx)
+⚠️  DO NOT use your regular Gmail password - use the app-specific password
+
+==============================================================================
+SUMMARY: What you need to fill in
+==============================================================================
+
+BEFORE adding to Render, you need to provide:
+
+1. ⬜ Database credentials (from your MySQL provider):
+   - DB_HOST = ?
+   - DB_USERNAME = ?
+   - DB_PASSWORD = ?
+
+2. ⬜ Gmail app password:
+   - MAIL_PASSWORD = ?
+   - Get from: https://myaccount.google.com/security
+
+3. ✅ Everything else is ready to copy & paste
+
+==============================================================================
+QUICK COPY-PASTE BLOCKS (after you provide MySQL + Gmail app password)
+==============================================================================
+
+Once you have all credentials, here's the full 20-variable block to copy:
+
+---START COPY---
+
+PORT
+5000
+
+SPRING_PROFILES_ACTIVE
+prod
+
+DB_HOST
+[YOUR_MYSQL_HOST]
+
+DB_PORT
+3306
+
+DB_NAME
+nehapos_shops
+
+DB_USERNAME
+[YOUR_MYSQL_USER]
+
+DB_PASSWORD
+[YOUR_MYSQL_PASSWORD]
+
+JWT_SECRET
+7f8a9c2e1d4b6f3a9e2c5d8a1b4c7f0e9d2a5c8b1e4f7a0d3c6f9a2e5b8c1d4f
+
+JWT_EXPIRATION_MS
+86400000
+
+FRONTEND_URL
+https://pos-frontend-abc123.onrender.com
+
+FRONTEND_RESET_URL
+https://pos-frontend-abc123.onrender.com/auth/reset-password?token=
+
+CORS_ALLOWED_ORIGINS
+https://pos-frontend-abc123.onrender.com
+
+RAZORPAY_API_KEY
+rzp_test_TixyEprSNfs4Y9
+
+RAZORPAY_API_SECRET
+XE3W9O2luow7ubc22uueUHRD
+
+RAZORPAY_WEBHOOK_SECRET
+9e3c5a7f1b4d8e2a6c9f0d3e7a1c5b8f2e4a9c6d1f3b7a0e2d5c8f1a4e7b0d9c
+
+GEMINI_API_KEY
+AQ.AbRNRLJNTNAP-9qeQ8Pyb6-1RCPNqWux9h7lHDufflTIqNnlKQ
+
+GEMINI_MODEL
+gemini-1.5-flash
+
+MAIL_HOST
+smtp.gmail.com
+
+MAIL_PORT
+587
+
+MAIL_USERNAME
+prashanthrao115@gmail.com
+
+MAIL_PASSWORD
+[YOUR_GMAIL_APP_PASSWORD]
+
+---END COPY---
+
+==============================================================================
+NEXT STEPS
+==============================================================================
+
+1. Provide MySQL credentials:
+   - Which provider? (PlanetScale, AWS RDS, local MySQL, other?)
+   - Have you created database: nehapos_shops?
+   - Have you run schema.sql?
+   - What is: DB_HOST, DB_USERNAME, DB_PASSWORD?
+
+2. Get Gmail app password:
+   - Go: https://myaccount.google.com/security
+   - Find: "App passwords" (requires 2FA)
+   - Create: Mail app password
+   - Copy: 16-character password
+
+3. Reply with both, then I'll give you final 20 variables to paste
+
+==============================================================================
