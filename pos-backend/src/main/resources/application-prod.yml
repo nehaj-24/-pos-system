@@ -11,10 +11,10 @@ spring:
     show-sql: false
 
   mail:
-    host: ${MAIL_HOST:smtp.gmail.com}
-    port: ${MAIL_PORT:587}
-    username: ${prashanthrao115@gmail.com}
-    password: ${chinnushwetha725991}
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -23,25 +23,25 @@ spring:
             enable: true
             required: true
           ssl:
-            trust: ${MAIL_HOST:smtp.gmail.com}
+            trust: ${MAIL_HOST}
           connectiontimeout: 5000
           timeout: 5000
           writetimeout: 5000
 
 razorpay:
   api:
-    key: ${rzp_test_TixyEprSNfs4Y9}
-    secret: ${ XE3W9O2luow7ubc22uueUHRD}
-    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    key: ${RAZORPAY_API_KEY}
+    secret: ${RAZORPAY_API_SECRET}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
   callback:
     base-url: ${FRONTEND_URL}
 
 stripe:
   api:
-    key: ${STRIPE_API_KEY:}
-    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    key: ${STRIPE_API_KEY}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET}
   publishable:
-    key: ${STRIPE_PUBLISHABLE_KEY:}
+    key: ${STRIPE_PUBLISHABLE_KEY}
 
 cors:
   allowed-origins: ${CORS_ALLOWED_ORIGINS}
