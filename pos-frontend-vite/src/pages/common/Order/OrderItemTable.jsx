@@ -1,4 +1,5 @@
 import { Card, CardContent } from "../../../components/ui/card";
+import { getProductImageUrl } from "@/utils/productImage";
 import {
   Table,
   TableBody,
@@ -27,9 +28,13 @@ const OrderItemTable = ({ selectedOrder }) => {
               <div className=" w-10 h-10">
                 {item.product?.image ? (
                   <img
-                    src={item.product.image}
+                    src={getProductImageUrl(item.product.image)}
                     alt={item.productName || item.product?.name || "Product"}
-                    className="w-10 h-10 object-cover rounded-md "
+                    className="w-10 h-10 object-cover rounded-md"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/vite.svg";
+                    }}
                   />
                 ) : null}
                 {(!item.product?.image || item.product?.image === "") && (

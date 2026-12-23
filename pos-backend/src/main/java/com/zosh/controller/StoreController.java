@@ -90,7 +90,7 @@ public class StoreController {
     }
 
     @PostMapping("/add/employee")
-    @PreAuthorize("hasAnyAuthority('STORE_MANAGER','STORE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_STORE_MANAGER','ROLE_STORE_ADMIN')")
     public ResponseEntity<UserDTO> addEmployee(
             @RequestBody UserDTO userDTO) throws UserException {
         UserDTO user=storeService.addEmployee(null, userDTO);

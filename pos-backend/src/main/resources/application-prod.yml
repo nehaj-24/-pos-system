@@ -13,8 +13,8 @@ spring:
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
+    username: ${prashanthrao115@gmail.com}
+    password: ${chinnushwetha725991}
     properties:
       mail:
         smtp:
@@ -30,8 +30,8 @@ spring:
 
 razorpay:
   api:
-    key: ${RAZORPAY_API_KEY}
-    secret: ${RAZORPAY_API_SECRET}
+    key: ${rzp_test_TixyEprSNfs4Y9}
+    secret: ${ XE3W9O2luow7ubc22uueUHRD}
     webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
   callback:
     base-url: ${FRONTEND_URL}
@@ -52,4 +52,3 @@ logging:
     com.zosh: INFO
     org.springframework: WARN
     org.hibernate: WARN
-

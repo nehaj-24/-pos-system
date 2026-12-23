@@ -28,6 +28,11 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
     private final BranchRepository branchRepository;
     private final UserService userService;
+    private final CustomerRepository customerRepository;
+
+    // Loyalty points configuration
+    private static final double POINTS_PER_RUPEE = 1.0; // 1 point per rupee spent
+    private static final double REDEMPTION_VALUE = 1.0; // 1 rupee per point
 
     @Override
     public OrderDTO createOrder(OrderDTO dto) throws UserException {
@@ -63,7 +68,48 @@ public class OrderServiceImpl implements OrderService {
         order.setTotalAmount(total);
         order.setItems(orderItems);
 
-        return OrderMapper.toDto(orderRepository.save(order));
+        Order savedOrder = orderRepository.save(order);
+
+        // Calculate and add loyalty points if customer exists
+        if (dto.getCustomer() != null && dto.getCustomer().getId() != null) {
+            try {
+                Customer customer = customerRepository.findById(dto.getCustomer().getId())
+                        .orElse(null);
+                
+                if (customer != null) {
+                    double pointsEarned = total * POINTS_PER_RUPEE;
+                    Double currentPoints = customer.getLoyaltyPoints();
+                    if (currentPoints == null) {
+                        currentPoints = 0.0;
+                    }
+                    customer.setLoyaltyPoints(currentPoints + pointsEarned);
+                    Customer updatedCustomer = customerRepository.save(customer);
+                    System.out.println("✅ Loyalty points updated for customer ID: " + customer.getId() + 
+                            ", Points earned: " + pointsEarned + 
+                            ", New total: " + updatedCustomer.getLoyaltyPoints());
+                }
+            } catch (Exception e) {
+                System.err.println("❌ Error updating loyalty points: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
+        // Return updated order DTO
+        OrderDTO orderDTO = OrderMapper.toDto(savedOrder);
+        
+        // Refresh customer to get latest loyalty points
+        if (orderDTO.getCustomer() != null && orderDTO.getCustomer().getId() != null) {
+            try {
+                Customer latestCustomer = customerRepository.findById(orderDTO.getCustomer().getId()).orElse(null);
+                if (latestCustomer != null) {
+                    orderDTO.setCustomer(latestCustomer);
+                }
+            } catch (Exception e) {
+                System.err.println("⚠️ Could not refresh customer: " + e.getMessage());
+            }
+        }
+        
+        return orderDTO;
     }
 
     @Override

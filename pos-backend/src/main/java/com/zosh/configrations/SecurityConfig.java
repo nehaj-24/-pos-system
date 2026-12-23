@@ -27,11 +27,14 @@ public class SecurityConfig {
     @Autowired
     private CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 
-    @Value("${app.jwt.secret:}")
+    @Value("${app.jwt.secret}")
     private String jwtSecret;
 
-    @Value("${cors.allowed-origins:http://localhost:3000,http://localhost:5173,http://localhost:5000}")
+    @Value("${cors.allowed-origins:}")
     private String allowedOriginsConfig;
+
+    @Value("${spring.profiles.active:dev}")
+    private String activeProfile;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -39,6 +42,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(Authorize -> Authorize
                         .requestMatchers(HttpMethod.GET, "/api/super-admin/subscription-plans/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/subscription-plans/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/payments/razorpay-webhook").permitAll()
                         .requestMatchers("/api/super-admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/subscription-plans/**").hasRole("ADMIN")
                         .requestMatchers("/api/chat/**").permitAll()
@@ -65,6 +69,7 @@ public class SecurityConfig {
                 CorsConfiguration cfg = new CorsConfiguration();
 
                 List<String> origins = new ArrayList<>();
+                
                 if (allowedOriginsConfig != null && !allowedOriginsConfig.isBlank()) {
                     for (String origin : allowedOriginsConfig.split(",")) {
                         String trimmed = origin.trim();
@@ -74,11 +79,19 @@ public class SecurityConfig {
                     }
                 }
 
-                // Default fallbacks if empty
+                // Only allow hardcoded origins in development profile
                 if (origins.isEmpty()) {
-                    origins.add("http://localhost:3000");
-                    origins.add("http://localhost:5173");
-                    origins.add("http://localhost:5000");
+                    if ("dev".equals(activeProfile) || "dev".equals(System.getenv("SPRING_PROFILES_ACTIVE"))) {
+                        origins.add("http://localhost:3000");
+                        origins.add("http://localhost:5173");
+                        origins.add("http://localhost:5000");
+                    } else {
+                        // Production: require explicit CORS configuration
+                        throw new IllegalStateException(
+                            "CORS allowed origins not configured. " +
+                            "Please set cors.allowed-origins environment variable for production."
+                        );
+                    }
                 }
 
                 cfg.setAllowedOrigins(origins);

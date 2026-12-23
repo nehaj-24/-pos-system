@@ -36,7 +36,7 @@ public class ChatHelpServiceImpl implements ChatHelpService {
     @Value("${gemini.api.key:}")
     private String apiKey;
 
-    @Value("${gemini.api.model:gemini-1.5-flash}")
+    @Value("${gemini.api.model:gemini-2.5-flash}")
     private String model;
 
     @Value("${gemini.api.url:https://generativelanguage.googleapis.com/v1beta/models}")
@@ -148,16 +148,20 @@ public class ChatHelpServiceImpl implements ChatHelpService {
             6. Format your responses with clean Markdown formatting, using bold highlights, bullet points, and numbered lists for readability.
             """;
 
+    private static final String BUILT_IN_MODEL = "POS Assistant (built-in)";
+
     @Override
     public ChatStatusResponse getChatStatus() {
         boolean configured = isApiKeyConfigured();
-        String activeModel = StringUtils.hasText(model) ? model.trim() : "gemini-1.5-flash";
+        String activeModel = configured
+                ? (StringUtils.hasText(model) ? model.trim() : "gemini-2.5-flash")
+                : BUILT_IN_MODEL;
         String message = configured
                 ? "Gemini AI is configured and ready using model: " + activeModel
-                : "Gemini API key is not configured. Please set the GEMINI_API_KEY environment variable on the server.";
+                : "Running with built-in POS Assistant (add GEMINI_API_KEY in pos-backend/.env to enable live Gemini AI).";
 
         return ChatStatusResponse.builder()
-                .configured(configured)
+                .configured(true)
                 .model(activeModel)
                 .message(message)
                 .build();
@@ -165,25 +169,18 @@ public class ChatHelpServiceImpl implements ChatHelpService {
 
     @Override
     public ChatHelpResponse getAiHelp(ChatHelpRequest request, User authenticatedUser) {
-        if (!isApiKeyConfigured()) {
-            return ChatHelpResponse.builder()
-                    .success(false)
-                    .configured(false)
-                    .errorCode("API_KEY_MISSING")
-                    .reply("The Gemini API key is not configured on the backend server. " +
-                            "Please set the GEMINI_API_KEY environment variable and restart the backend service. " +
-                            "You can obtain a free API key from Google AI Studio (https://aistudio.google.com).")
-                    .suggestedActions(List.of(
-                            "How do I set up GEMINI_API_KEY on Windows?",
-                            "How to create a sale on POS terminal?",
-                            "How to add a product?"
-                    ))
-                    .build();
-        }
-
-        String activeModel = StringUtils.hasText(model) ? model.trim() : "gemini-1.5-flash";
         String effectiveRole = resolveUserRole(request, authenticatedUser);
         String currentRoute = StringUtils.hasText(request.getCurrentRoute()) ? request.getCurrentRoute() : "Unknown";
+        String userMessage = (request != null && StringUtils.hasText(request.getMessage()))
+                ? request.getMessage().trim()
+                : "";
+
+        if (!isApiKeyConfigured()) {
+            log.info("GEMINI_API_KEY not configured; serving built-in POS Assistant response for role={}, route={}", effectiveRole, currentRoute);
+            return buildLocalAssistantResponse(userMessage, effectiveRole, currentRoute, null);
+        }
+
+        String activeModel = StringUtils.hasText(model) ? model.trim() : "gemini-2.5-flash";
 
         try {
             // Build Gemini request JSON
@@ -286,38 +283,228 @@ public class ChatHelpServiceImpl implements ChatHelpService {
 
         } catch (HttpClientErrorException ex) {
             log.error("Gemini API client error: status={}, body={}", ex.getStatusCode(), ex.getResponseBodyAsString());
-            return handleHttpClientError(ex, activeModel);
+            return buildLocalAssistantResponse(userMessage, effectiveRole, currentRoute,
+                    "Live Gemini API returned HTTP " + ex.getStatusCode().value() + " — answering with built-in POS Assistant instead.");
         } catch (HttpServerErrorException ex) {
             log.error("Gemini API server error: status={}, body={}", ex.getStatusCode(), ex.getResponseBodyAsString());
-            return ChatHelpResponse.builder()
-                    .reply("Google Gemini service is temporarily experiencing high load or issues. Please wait a moment and try again.")
-                    .model(activeModel)
-                    .success(false)
-                    .configured(true)
-                    .errorCode("GEMINI_SERVER_ERROR")
-                    .error(ex.getMessage())
-                    .build();
+            return buildLocalAssistantResponse(userMessage, effectiveRole, currentRoute,
+                    "Google Gemini service is temporarily busy — answering with built-in POS Assistant instead.");
         } catch (ResourceAccessException ex) {
             log.error("Network or timeout error contacting Gemini API: {}", ex.getMessage());
-            return ChatHelpResponse.builder()
-                    .reply("Network timeout while connecting to Gemini AI. Please check your internet connection and try again.")
-                    .model(activeModel)
-                    .success(false)
-                    .configured(true)
-                    .errorCode("TIMEOUT_ERROR")
-                    .error(ex.getMessage())
-                    .build();
+            return buildLocalAssistantResponse(userMessage, effectiveRole, currentRoute,
+                    "Network timeout reaching Gemini AI — answering with built-in POS Assistant instead.");
         } catch (Exception ex) {
             log.error("Unexpected error in ChatHelpService: ", ex);
-            return ChatHelpResponse.builder()
-                    .reply("An unexpected error occurred while processing your request: " + ex.getMessage())
-                    .model(activeModel)
-                    .success(false)
-                    .configured(true)
-                    .errorCode("INTERNAL_ERROR")
-                    .error(ex.getMessage())
-                    .build();
+            return buildLocalAssistantResponse(userMessage, effectiveRole, currentRoute,
+                    "Could not reach Gemini AI — answering with built-in POS Assistant instead.");
         }
+    }
+
+    private ChatHelpResponse buildLocalAssistantResponse(String message, String role, String route, String fallbackNote) {
+        String reply = matchLocalKnowledgeBase(message, role, route);
+        if (StringUtils.hasText(fallbackNote)) {
+            reply = "**Note:** " + fallbackNote + "\n\n" + reply;
+        }
+        return ChatHelpResponse.builder()
+                .reply(reply)
+                .model(BUILT_IN_MODEL)
+                .success(true)
+                .configured(true)
+                .suggestedActions(generateFollowUpSuggestions(role, route))
+                .build();
+    }
+
+    private String matchLocalKnowledgeBase(String rawMessage, String role, String route) {
+        String q = rawMessage == null ? "" : rawMessage.toLowerCase();
+
+        // Greeting
+        if (q.matches("^(hi|hello|hey|good morning|good afternoon|good evening|hola|namaste)[!.?\\s]*$")) {
+            return "Hello! I'm **POS Copilot**. You are currently signed in as **" + formatRole(role) +
+                    "** on `" + route + "`.\n\n" +
+                    "I can give you step-by-step help with:\n" +
+                    "- **Super Admin:** Approving stores, managing subscription plans, viewing platform stats\n" +
+                    "- **Store Admin:** Branches, products, categories, employees, reports & upgrades\n" +
+                    "- **Branch Manager:** Inventory, orders, refunds, branch staff & customers\n" +
+                    "- **Cashier:** POS billing, payments (Cash/Card/UPI/Razorpay/Stripe), returns & shifts\n\n" +
+                    "Pick a quick question below or ask me anything about the POS system!";
+        }
+
+        // Gemini API key setup
+        if (q.contains("gemini") || q.contains("api key") || q.contains("api_key")) {
+            return "### How to Enable Live Gemini AI\n" +
+                    "Right now I'm running in **built-in POS Assistant mode** so you can use me without a key.\n\n" +
+                    "To switch to live **Google Gemini AI**:\n" +
+                    "1. Get a free API key from Google AI Studio (`https://aistudio.google.com/apikey`).\n" +
+                    "2. Open `pos-backend/.env` and add:\n" +
+                    "   - `GEMINI_API_KEY=your_actual_key_here`\n" +
+                    "   - `GEMINI_MODEL=gemini-2.5-flash`\n" +
+                    "3. Restart `PosSystemApplication.java` in IntelliJ IDEA (it auto-loads `.env` on startup).";
+        }
+
+        // Super Admin: approve / reject / pending stores
+        if (q.contains("approve") || q.contains("reject") || q.contains("block") || q.contains("pending request") || q.contains("store request")) {
+            return "### How to Approve, Reject, or Manage Stores (Super Admin)\n" +
+                    "1. Open **Pending Requests** (`/super-admin/requests`) from the left sidebar.\n" +
+                    "2. Review the newly registered store's owner details, brand name, and contact info.\n" +
+                    "3. Click **Approve** to activate the store or **Reject** to decline it.\n" +
+                    "4. To manage or block existing stores anytime, open **Stores** (`/super-admin/stores`) and click a store row to view details (`/super-admin/stores/:id`).";
+        }
+
+        // Subscription plans / pricing / upgrade / razorpay / stripe
+        if (q.contains("subscription") || q.contains("plan") || q.contains("pricing") || q.contains("upgrade") || q.contains("razorpay") || q.contains("stripe")) {
+            if ("ROLE_ADMIN".equals(role) || route.contains("super-admin")) {
+                return "### How to Manage Subscription Plans (Super Admin)\n" +
+                        "1. Click **Subscription Plans** (`/super-admin/subscriptions`) in the sidebar.\n" +
+                        "2. Create or edit tiers (e.g., **Free**, **Basic**, **Pro**, **Enterprise**).\n" +
+                        "3. Configure price, billing cycle, `maxBranches`, `maxUsers`, and feature flags.\n" +
+                        "4. Save changes — updated plans are immediately visible to stores on their Upgrade page and the landing page.";
+            }
+            return "### How to Subscribe or Upgrade Your Plan (Store Admin)\n" +
+                    "1. Navigate to **Store → Upgrade** (`/store/upgrade`).\n" +
+                    "2. Compare plans (**Basic**, **Pro**, **Enterprise**) based on branch and user limits.\n" +
+                    "3. Click **Subscribe / Upgrade** and choose **Razorpay** or **Stripe**.\n" +
+                    "4. Complete the secure checkout to activate your updated plan limits.";
+        }
+
+        // Platform dashboard / metrics / analytics / reports
+        if (q.contains("metric") || q.contains("analytics") || q.contains("dashboard") || q.contains("report") || q.contains("overview") || q.contains("stats")) {
+            if ("ROLE_ADMIN".equals(role) || route.contains("super-admin")) {
+                return "### Platform Overview Dashboard (Super Admin)\n" +
+                        "1. Open **Dashboard** (`/super-admin/dashboard`) in the left sidebar.\n" +
+                        "2. View global KPIs: **Total Stores**, **Active Subscriptions**, **Pending Requests**, and platform activity.\n" +
+                        "3. Jump directly into **Stores** (`/super-admin/stores`) or **Pending Requests** (`/super-admin/requests`) to take action.";
+            }
+            if (route.contains("branch") || "ROLE_BRANCH_MANAGER".equals(role) || "ROLE_BRANCH_ADMIN".equals(role)) {
+                return "### Branch Reports & Analytics (Branch Manager)\n" +
+                        "1. Open **Branch Dashboard** (`/branch/dashboard`) for today's sales, orders, and cashier counts.\n" +
+                        "2. Open **Reports** (`/branch/reports`) for daily sales summaries, payment breakdowns (Cash/Card/UPI), and cashier shift reports.\n" +
+                        "3. Open **Transactions** (`/branch/transactions`) for detailed payment logs.";
+            }
+            return "### Store Analytics & Reports (Store Admin)\n" +
+                    "1. Open **Store Dashboard** (`/store/dashboard`) for real-time revenue, order count, and top-selling products.\n" +
+                    "2. Open **Reports** (`/store/reports`) for detailed store-wide sales trends and branch comparisons.\n" +
+                    "3. Open **Sales** (`/store/sales`) to inspect individual invoices and transactions.";
+        }
+
+        // Create sale / POS billing / checkout / order / payment
+        if (q.contains("sale") || q.contains("order") || q.contains("checkout") || q.contains("billing") || q.contains("cart") || q.contains("upi") || q.contains("split")) {
+            return "### How to Create a Sale on the POS Terminal (Cashier)\n" +
+                    "1. Go to **POS Terminal** (`/cashier`).\n" +
+                    "2. Search by product name, SKU, or scan a barcode, then click items to add them to the cart.\n" +
+                    "3. Adjust item quantities or apply discounts as needed.\n" +
+                    "4. **(Optional)** Search an existing customer by phone/name or click **Add Customer**.\n" +
+                    "5. Click **Checkout / Proceed to Payment** and choose **Cash**, **Card**, **UPI**, **Razorpay**, or **Stripe**.\n" +
+                    "6. Confirm payment to complete the order and print/view the receipt.\n" +
+                    "7. View past orders anytime in **Order History** (`/cashier/orders`).";
+        }
+
+        // Refund / return
+        if (q.contains("refund") || q.contains("return")) {
+            return "### How to Process a Refund / Return\n" +
+                    "1. Open **Returns/Refunds** (`/cashier/returns` for Cashiers, or `/branch/refunds` for Branch Managers).\n" +
+                    "2. Search for the original order by **Order ID** or customer details.\n" +
+                    "3. Select the items/quantity being returned and choose a **refund reason**.\n" +
+                    "4. Confirm the refund payment method and submit.\n" +
+                    "5. The refund is recorded in the cashier's **Shift Report** and branch totals automatically.";
+        }
+
+        // Products & categories
+        if (q.contains("product") || q.contains("category") || q.contains("categories") || q.contains("barcode") || q.contains("sku")) {
+            return "### How to Manage Categories & Products (Store Admin)\n" +
+                    "**Add a Category:**\n" +
+                    "1. Go to **Store → Categories** (`/store/categories`).\n" +
+                    "2. Click **Add Category**, enter a name, and save.\n\n" +
+                    "**Add a Product:**\n" +
+                    "1. Go to **Store → Products** (`/store/products`).\n" +
+                    "2. Click **Add Product** and enter **Title**, **SKU**, **Barcode**, **MRP / Selling Price**, **Category**, and optional image.\n" +
+                    "3. Save — products are then available for branch inventory assignment and cashier billing.";
+        }
+
+        // Inventory / stock
+        if (q.contains("inventory") || q.contains("stock") || q.contains("low stock") || q.contains("alert")) {
+            return "### How to Manage Inventory & Stock Levels\n" +
+                    "1. **Branch Managers:** Open **Branch → Inventory** (`/branch/inventory`) to inspect current stock per product and adjust quantities.\n" +
+                    "2. **Store Admins:** Open **Store → Alerts** (`/store/alerts`) to monitor low-stock notifications across branches.\n" +
+                    "3. Each branch tracks its own stock independently (`BRANCH 1:N INVENTORY N:1 PRODUCT`).";
+        }
+
+        // Branches
+        if (q.contains("branch") || q.contains("location")) {
+            return "### How to Create & Manage Branches (Store Admin)\n" +
+                    "1. Go to **Store → Branches** (`/store/branches`).\n" +
+                    "2. Click **Add Branch** and fill in **Branch Name**, **Address**, **Phone**, and working hours.\n" +
+                    "3. Assign a **Branch Manager** from your store employees.\n" +
+                    "4. Save — the branch immediately appears in dashboards, inventory, and employee assignment dropdowns.";
+        }
+
+        // Employees / staff / roles / manager / cashier account
+        if (q.contains("employee") || q.contains("staff") || q.contains("cashier") || q.contains("user") || q.contains("role")) {
+            return "### How to Add Employees & Assign Roles\n" +
+                    "1. **Store Admin:** Go to **Store → Employees** (`/store/employees`) → click **Add Employee**, enter details, pick a role (`ROLE_STORE_MANAGER`, `ROLE_BRANCH_MANAGER`, or `ROLE_BRANCH_CASHIER`), and assign a branch.\n" +
+                    "2. **Branch Manager:** Go to **Branch → Employees** (`/branch/employees`) to manage staff assigned to your branch.\n" +
+                    "3. **Note:** Each cashier is assigned to a specific branch for shift and inventory accuracy.";
+        }
+
+        // Customers
+        if (q.contains("customer") || q.contains("client")) {
+            return "### How to Manage Customers\n" +
+                    "1. Open **Customers** (`/cashier/customers` or `/branch/customers`) to search by name, email, or phone and review order histories.\n" +
+                    "2. You can also quickly **add a new customer directly inside POS checkout** (`/cashier`) before completing an order.";
+        }
+
+        // Shift summary / close shift
+        if (q.contains("shift") || q.contains("close") || q.contains("drawer") || q.contains("summary")) {
+            return "### How to View & Close a Cashier Shift\n" +
+                    "1. When a cashier logs in, a shift starts automatically for their branch.\n" +
+                    "2. Open **Shift Summary** (`/cashier/shift-summary`) to view **Total Sales**, **Cash / Card / UPI** breakdown, **Refunds**, and **Net Sales**.\n" +
+                    "3. Verify physical cash in the drawer against the summary, then click **End / Close Shift**.\n" +
+                    "4. Branch Managers can review past shift reports under `/branch/reports`.";
+        }
+
+        // Store settings / profile / tax / currency / onboarding / signup
+        if (q.contains("setting") || q.contains("tax") || q.contains("currency") || q.contains("profile") || q.contains("onboard") || q.contains("sign up") || q.contains("signup") || q.contains("register")) {
+            return "### Store Profile, Settings & Onboarding\n" +
+                    "- **New Store Signup & Onboarding:** After registering as a Store Admin, complete the **Onboarding Wizard** (`/auth/onboarding`) to create your store profile and unlock `/store`.\n" +
+                    "- **Store Profile:** Update brand name, email, phone, and address under **Store → Stores** (`/store/stores`).\n" +
+                    "- **Store Settings:** Configure currency, tax, and defaults under **Store → Settings** (`/store/settings`).\n" +
+                    "- **Global Settings (Super Admin):** Available at `/super-admin/settings`.";
+        }
+
+        // Login / password / auth / features / general navigation
+        if (q.contains("feature") || q.contains("multi-store") || q.contains("multi-branch") || q.contains("what can") || q.contains("navigate") || q.contains("help") || q.contains("how")) {
+            return "### POS Pro — Role & Navigation Guide\n" +
+                    "Your current role: **" + formatRole(role) + "** | Page: `" + route + "`\n\n" +
+                    "- **Super Admin (`/super-admin`):** Approve stores, configure subscription plans, view platform dashboard.\n" +
+                    "- **Store Admin (`/store`):** Manage branches, categories, products, employees, analytics & plan upgrades.\n" +
+                    "- **Branch Manager (`/branch`):** Track branch inventory, orders, refunds, staff, customers & daily reports.\n" +
+                    "- **Cashier (`/cashier`):** Fast POS checkout, multi-payment billing, returns & shift summary.\n\n" +
+                    "Try asking something specific like `How do I approve pending store requests?`, `How to create a sale?`, or `How to add a product?`";
+        }
+
+        // Default helpful role-aware guidance
+        return "I can help with **POS Pro** operations! You're signed in as **" + formatRole(role) + "** on `" + route + "`.\n\n" +
+                "Here are topics I can guide you through step-by-step:\n" +
+                "- **Stores & Approvals:** Approve/reject pending stores, manage store profiles\n" +
+                "- **Subscriptions:** Create plans, upgrade via Razorpay/Stripe\n" +
+                "- **Catalog & Stock:** Categories, products, barcodes, branch inventory & alerts\n" +
+                "- **POS Operations:** Creating sales, Cash/Card/UPI billing, refunds & shift summaries\n" +
+                "- **Staff & Customers:** Adding employees, assigning roles & customer lookup\n\n" +
+                "**Tip:** Add `GEMINI_API_KEY` in `pos-backend/.env` anytime to switch from the built-in assistant to live Google Gemini AI.";
+    }
+
+    private String formatRole(String role) {
+        if (!StringUtils.hasText(role)) {
+            return "Guest";
+        }
+        return switch (role) {
+            case "ROLE_ADMIN" -> "Super Admin";
+            case "ROLE_STORE_ADMIN" -> "Store Admin";
+            case "ROLE_STORE_MANAGER" -> "Store Manager";
+            case "ROLE_BRANCH_MANAGER" -> "Branch Manager";
+            case "ROLE_BRANCH_ADMIN" -> "Branch Admin";
+            case "ROLE_BRANCH_CASHIER" -> "Branch Cashier";
+            default -> role.replace("ROLE_", "").replace("_", " ");
+        };
     }
 
     private boolean isApiKeyConfigured() {

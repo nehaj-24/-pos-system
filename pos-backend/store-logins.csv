@@ -1,0 +1,100 @@
+Store,Status,Branch,Role,Email
+Annapurna Provisions,ACTIVE,All,ROLE_STORE_ADMIN,owner@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 1,ROLE_BRANCH_MANAGER,manager1@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 1,ROLE_BRANCH_CASHIER,cashier1@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 2,ROLE_BRANCH_MANAGER,manager2@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 2,ROLE_BRANCH_CASHIER,cashier2@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 3,ROLE_BRANCH_MANAGER,manager3@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 3,ROLE_BRANCH_CASHIER,cashier3@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 4,ROLE_BRANCH_MANAGER,manager4@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 4,ROLE_BRANCH_CASHIER,cashier4@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 5,ROLE_BRANCH_MANAGER,manager5@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 5,ROLE_BRANCH_CASHIER,cashier5@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 6,ROLE_BRANCH_MANAGER,manager6@annapurnaprovisions.test
+Annapurna Provisions,ACTIVE,Jayanagar Branch 6,ROLE_BRANCH_CASHIER,cashier6@annapurnaprovisions.test
+Indiranagar Fresh Mart,ACTIVE,All,ROLE_STORE_ADMIN,owner@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 1,ROLE_BRANCH_MANAGER,manager1@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 1,ROLE_BRANCH_CASHIER,cashier1@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 2,ROLE_BRANCH_MANAGER,manager2@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 2,ROLE_BRANCH_CASHIER,cashier2@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 3,ROLE_BRANCH_MANAGER,manager3@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 3,ROLE_BRANCH_CASHIER,cashier3@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 4,ROLE_BRANCH_MANAGER,manager4@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 4,ROLE_BRANCH_CASHIER,cashier4@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 5,ROLE_BRANCH_MANAGER,manager5@indiranagarfreshmart.test
+Indiranagar Fresh Mart,ACTIVE,Indiranagar Branch 5,ROLE_BRANCH_CASHIER,cashier5@indiranagarfreshmart.test
+Malnad Organics,ACTIVE,All,ROLE_STORE_ADMIN,owner@malnadorganics.test
+Malnad Organics,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 1,ROLE_BRANCH_MANAGER,manager1@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 1,ROLE_BRANCH_CASHIER,cashier1@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 2,ROLE_BRANCH_MANAGER,manager2@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 2,ROLE_BRANCH_CASHIER,cashier2@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 3,ROLE_BRANCH_MANAGER,manager3@malnadorganics.test
+Malnad Organics,ACTIVE,Malleshwaram Branch 3,ROLE_BRANCH_CASHIER,cashier3@malnadorganics.test
+Arogya Pharmacy,ACTIVE,All,ROLE_STORE_ADMIN,owner@arogyapharmacy.test
+Arogya Pharmacy,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@arogyapharmacy.test
+Arogya Pharmacy,ACTIVE,Basavanagudi Branch 1,ROLE_BRANCH_MANAGER,manager1@arogyapharmacy.test
+Arogya Pharmacy,ACTIVE,Basavanagudi Branch 1,ROLE_BRANCH_CASHIER,cashier1@arogyapharmacy.test
+Arogya Pharmacy,ACTIVE,Basavanagudi Branch 2,ROLE_BRANCH_MANAGER,manager2@arogyapharmacy.test
+Arogya Pharmacy,ACTIVE,Basavanagudi Branch 2,ROLE_BRANCH_CASHIER,cashier2@arogyapharmacy.test
+Koramangala Bake House,ACTIVE,All,ROLE_STORE_ADMIN,owner@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 1,ROLE_BRANCH_MANAGER,manager1@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 1,ROLE_BRANCH_CASHIER,cashier1@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 2,ROLE_BRANCH_MANAGER,manager2@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 2,ROLE_BRANCH_CASHIER,cashier2@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 3,ROLE_BRANCH_MANAGER,manager3@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 3,ROLE_BRANCH_CASHIER,cashier3@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 4,ROLE_BRANCH_MANAGER,manager4@koramangalabakehouse.test
+Koramangala Bake House,ACTIVE,Koramangala Branch 4,ROLE_BRANCH_CASHIER,cashier4@koramangalabakehouse.test
+Cauvery Electronics,ACTIVE,All,ROLE_STORE_ADMIN,owner@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 1,ROLE_BRANCH_MANAGER,manager1@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 1,ROLE_BRANCH_CASHIER,cashier1@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 2,ROLE_BRANCH_MANAGER,manager2@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 2,ROLE_BRANCH_CASHIER,cashier2@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 3,ROLE_BRANCH_MANAGER,manager3@cauveryelectronics.test
+Cauvery Electronics,ACTIVE,Vijayanagar Branch 3,ROLE_BRANCH_CASHIER,cashier3@cauveryelectronics.test
+Namma Threads,ACTIVE,All,ROLE_STORE_ADMIN,owner@nammathreads.test
+Namma Threads,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@nammathreads.test
+Namma Threads,ACTIVE,Rajajinagar Branch 1,ROLE_BRANCH_MANAGER,manager1@nammathreads.test
+Namma Threads,ACTIVE,Rajajinagar Branch 1,ROLE_BRANCH_CASHIER,cashier1@nammathreads.test
+Akshara Stationers,ACTIVE,All,ROLE_STORE_ADMIN,owner@aksharastationers.test
+Akshara Stationers,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@aksharastationers.test
+Akshara Stationers,ACTIVE,HSR Layout Branch 1,ROLE_BRANCH_MANAGER,manager1@aksharastationers.test
+Akshara Stationers,ACTIVE,HSR Layout Branch 1,ROLE_BRANCH_CASHIER,cashier1@aksharastationers.test
+Akshara Stationers,ACTIVE,HSR Layout Branch 2,ROLE_BRANCH_MANAGER,manager2@aksharastationers.test
+Akshara Stationers,ACTIVE,HSR Layout Branch 2,ROLE_BRANCH_CASHIER,cashier2@aksharastationers.test
+Petal and Bloom,ACTIVE,All,ROLE_STORE_ADMIN,owner@petalandbloom.test
+Petal and Bloom,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@petalandbloom.test
+Petal and Bloom,ACTIVE,Whitefield Branch 1,ROLE_BRANCH_MANAGER,manager1@petalandbloom.test
+Petal and Bloom,ACTIVE,Whitefield Branch 1,ROLE_BRANCH_CASHIER,cashier1@petalandbloom.test
+Hebbal Coffee House,ACTIVE,All,ROLE_STORE_ADMIN,owner@hebbalcoffeehouse.test
+Hebbal Coffee House,ACTIVE,All,ROLE_STORE_MANAGER,storemanager@hebbalcoffeehouse.test
+Hebbal Coffee House,ACTIVE,Hebbal Branch 1,ROLE_BRANCH_MANAGER,manager1@hebbalcoffeehouse.test
+Hebbal Coffee House,ACTIVE,Hebbal Branch 1,ROLE_BRANCH_CASHIER,cashier1@hebbalcoffeehouse.test
+Hebbal Coffee House,ACTIVE,Hebbal Branch 2,ROLE_BRANCH_MANAGER,manager2@hebbalcoffeehouse.test
+Hebbal Coffee House,ACTIVE,Hebbal Branch 2,ROLE_BRANCH_CASHIER,cashier2@hebbalcoffeehouse.test
+Banashankari Stores,PENDING,All,ROLE_STORE_ADMIN,owner@banashankaristores.test
+Banashankari Stores,PENDING,Banashankari Branch 1,ROLE_BRANCH_MANAGER,manager1@banashankaristores.test
+Banashankari Stores,PENDING,Banashankari Branch 1,ROLE_BRANCH_CASHIER,cashier1@banashankaristores.test
+Yelahanka Medicals,PENDING,All,ROLE_STORE_ADMIN,owner@yelahankamedicals.test
+Yelahanka Medicals,PENDING,Yelahanka Branch 1,ROLE_BRANCH_MANAGER,manager1@yelahankamedicals.test
+Yelahanka Medicals,PENDING,Yelahanka Branch 1,ROLE_BRANCH_CASHIER,cashier1@yelahankamedicals.test
+Marathahalli Cake Corner,PENDING,All,ROLE_STORE_ADMIN,owner@marathahallicakecorner.test
+Marathahalli Cake Corner,PENDING,Marathahalli Branch 1,ROLE_BRANCH_MANAGER,manager1@marathahallicakecorner.test
+Marathahalli Cake Corner,PENDING,Marathahalli Branch 1,ROLE_BRANCH_CASHIER,cashier1@marathahallicakecorner.test
+Marathahalli Cake Corner,PENDING,Marathahalli Branch 2,ROLE_BRANCH_MANAGER,manager2@marathahallicakecorner.test
+Marathahalli Cake Corner,PENDING,Marathahalli Branch 2,ROLE_BRANCH_CASHIER,cashier2@marathahallicakecorner.test
+BTM Mobile World,BLOCKED,All,ROLE_STORE_ADMIN,owner@btmmobileworld.test
+BTM Mobile World,BLOCKED,All,ROLE_STORE_MANAGER,storemanager@btmmobileworld.test
+BTM Mobile World,BLOCKED,BTM Layout Branch 1,ROLE_BRANCH_MANAGER,manager1@btmmobileworld.test
+BTM Mobile World,BLOCKED,BTM Layout Branch 1,ROLE_BRANCH_CASHIER,cashier1@btmmobileworld.test
+Electronic City Fashions,BLOCKED,All,ROLE_STORE_ADMIN,owner@electroniccityfashions.test
+Electronic City Fashions,BLOCKED,All,ROLE_STORE_MANAGER,storemanager@electroniccityfashions.test
+Electronic City Fashions,BLOCKED,Electronic City Branch 1,ROLE_BRANCH_MANAGER,manager1@electroniccityfashions.test
+Electronic City Fashions,BLOCKED,Electronic City Branch 1,ROLE_BRANCH_CASHIER,cashier1@electroniccityfashions.test
+Electronic City Fashions,BLOCKED,Electronic City Branch 2,ROLE_BRANCH_MANAGER,manager2@electroniccityfashions.test
+Electronic City Fashions,BLOCKED,Electronic City Branch 2,ROLE_BRANCH_CASHIER,cashier2@electroniccityfashions.test

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="ovalShadow" x="-5%" y="-12%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#F8FAFC"/>
+  <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.8" fill="#CBD5E1" opacity="0.45"/>
+  </pattern>
+  <rect x="0" y="88" width="1920" height="926" fill="url(#dotGrid)"/>
+
+  <!-- Header Banner (matches ER diagram theme) -->
+  <rect x="0" y="0" width="1920" height="88" fill="#0F172A"/>
+  <rect x="0" y="84" width="1920" height="4" fill="#3B82F6"/>
+  <text x="52" y="42" fill="#FFFFFF" font-size="27" font-weight="700" letter-spacing="0.4">POS System — Use Case Diagram</text>
+  <text x="52" y="69" fill="#94A3B8" font-size="14">Enterprise Multi-Tenant SaaS POS System  •  Actors, Roles &amp; Core Functional Scope</text>
+
+  <!-- Role badges top-right -->
+  <g transform="translate(1208, 29)">
+    <rect x="0" y="0" width="152" height="30" rx="15" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1"/>
+    <circle cx="16" cy="15" r="5" fill="#60A5FA"/>
+    <text x="29" y="19.5" fill="#EFF6FF" font-size="12" font-weight="600">Super Admin</text>
+
+    <rect x="162" y="0" width="148" height="30" rx="15" fill="#0F766E" stroke="#2DD4BF" stroke-width="1"/>
+    <circle cx="178" cy="15" r="5" fill="#5EEAD4"/>
+    <text x="191" y="19.5" fill="#F0FDFA" font-size="12" font-weight="600">Store Admin</text>
+
+    <rect x="320" y="0" width="174" height="30" rx="15" fill="#6D28D9" stroke="#C4B5FD" stroke-width="1"/>
+    <circle cx="336" cy="15" r="5" fill="#DDD6FE"/>
+    <text x="349" y="19.5" fill="#F5F3FF" font-size="12" font-weight="600">Branch Manager</text>
+
+    <rect x="504" y="0" width="156" height="30" rx="15" fill="#B45309" stroke="#FBBF24" stroke-width="1"/>
+    <circle cx="520" cy="15" r="5" fill="#FDE68A"/>
+    <text x="533" y="19.5" fill="#FFFBEB" font-size="12" font-weight="600">Cashier</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- SYSTEM BOUNDARY BOX                                       -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="296" y="114" width="1328" height="876" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+    <!-- Boundary Header Bar -->
+    <path d="M 296 130 Q 296 114 312 114 L 1608 114 Q 1624 114 1624 130 L 1624 164 L 296 164 Z" fill="#F1F5F9"/>
+    <line x1="296" y1="164" x2="1624" y2="164" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="960" y="146" fill="#0F172A" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0.4">Enterprise Multi-Tenant SaaS POS System</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- ROLE GROUP ZONES (soft tinted quadrants for instant clarity)-->
+  <!-- ========================================================= -->
+  <!-- Super Admin Zone (top-left) -->
+  <rect x="332" y="186" width="608" height="278" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="354" y="213" fill="#1E40AF" font-size="12" font-weight="700" letter-spacing="1.2">PLATFORM ADMINISTRATION</text>
+
+  <!-- Store Admin Zone (bottom-left) -->
+  <rect x="332" y="486" width="608" height="398" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="354" y="513" fill="#0F766E" font-size="12" font-weight="700" letter-spacing="1.2">STORE MANAGEMENT</text>
+
+  <!-- Branch Manager Zone (top-right) -->
+  <rect x="980" y="186" width="608" height="338" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="1002" y="213" fill="#6D28D9" font-size="12" font-weight="700" letter-spacing="1.2">BRANCH OPERATIONS</text>
+
+  <!-- Cashier Zone (bottom-right) -->
+  <rect x="980" y="546" width="608" height="338" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="1002" y="573" fill="#B45309" font-size="12" font-weight="700" letter-spacing="1.2">POS BILLING &amp; SHIFT DESK</text>
+
+  <!-- ========================================================= -->
+  <!-- SHARED AUTHENTICATION BAR (<<include>> JWT)               -->
+  <!-- ========================================================= -->
+  <rect x="332" y="904" width="1256" height="66" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,4"/>
+  <!-- Left label -->
+  <text x="530" y="942" fill="#475569" font-size="12.5" font-weight="600" text-anchor="middle">All role use cases above implicitly</text>
+  <rect x="652" y="925" width="90" height="24" rx="12" fill="#E2E8F0"/>
+  <text x="697" y="941.5" fill="#1E293B" font-size="11.5" font-weight="700" text-anchor="middle">«include»</text>
+  <!-- Center JWT oval -->
+  <g filter="url(#ovalShadow)">
+    <rect x="780" y="914" width="360" height="46" rx="23" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <text x="960" y="942.5" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">Login / Authentication (JWT)</text>
+  </g>
+  <!-- Dashed arrows pointing into Login oval -->
+  <g stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3" fill="none">
+    <line x1="746" y1="937" x2="774" y2="937"/>
+    <path d="M 767 932 L 775 937 L 767 942" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1174" y1="937" x2="1146" y2="937"/>
+    <path d="M 1153 932 L 1145 937 L 1153 942" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Right label -->
+  <rect x="1178" y="925" width="90" height="24" rx="12" fill="#E2E8F0"/>
+  <text x="1223" y="941.5" fill="#1E293B" font-size="11.5" font-weight="700" text-anchor="middle">«include»</text>
+  <text x="1420" y="942" fill="#475569" font-size="12.5" font-weight="600" text-anchor="middle">prior to accessing protected APIs</text>
+
+  <!-- ========================================================= -->
+  <!-- CLEAN CONNECTOR TRUNKS (smooth rounded elbows, 0 overlap) -->
+  <!-- ========================================================= -->
+
+  <!-- Super Admin Connectors (Indigo #1E40AF) -->
+  <g fill="none" stroke="#1E40AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Actor to trunk -->
+    <line x1="196" y1="337" x2="256" y2="337"/>
+    <!-- Vertical trunk from UC1 (y=260) to UC3 (y=414) -->
+    <path d="M 374 260 L 266 260 Q 256 260 256 270 L 256 404 Q 256 414 266 414 L 374 414"/>
+    <!-- Middle branch UC2 (y=337) -->
+    <line x1="256" y1="337" x2="374" y2="337"/>
+    <!-- Connection dots -->
+    <circle cx="374" cy="260" r="3.5" fill="#1E40AF"/>
+    <circle cx="374" cy="337" r="3.5" fill="#1E40AF"/>
+    <circle cx="374" cy="414" r="3.5" fill="#1E40AF"/>
+  </g>
+
+  <!-- Store Admin Connectors (Teal #0F766E) -->
+  <g fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="196" y1="696" x2="256" y2="696"/>
+    <!-- Vertical trunk from UC1 (y=560) to UC5 (y=832) -->
+    <path d="M 374 560 L 266 560 Q 256 560 256 570 L 256 822 Q 256 832 266 832 L 374 832"/>
+    <!-- Middle branches -->
+    <line x1="256" y1="628" x2="374" y2="628"/>
+    <line x1="256" y1="696" x2="374" y2="696"/>
+    <line x1="256" y1="764" x2="374" y2="764"/>
+    <circle cx="374" cy="560" r="3.5" fill="#0F766E"/>
+    <circle cx="374" cy="628" r="3.5" fill="#0F766E"/>
+    <circle cx="374" cy="696" r="3.5" fill="#0F766E"/>
+    <circle cx="374" cy="764" r="3.5" fill="#0F766E"/>
+    <circle cx="374" cy="832" r="3.5" fill="#0F766E"/>
+  </g>
+
+  <!-- Branch Manager Connectors (Purple #6D28D9) -->
+  <g fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1724" y1="368" x2="1664" y2="368"/>
+    <!-- Vertical trunk from UC1 (y=260) to UC4 (y=476) -->
+    <path d="M 1546 260 L 1654 260 Q 1664 260 1664 270 L 1664 466 Q 1664 476 1654 476 L 1546 476"/>
+    <line x1="1664" y1="332" x2="1546" y2="332"/>
+    <line x1="1664" y1="404" x2="1546" y2="404"/>
+    <circle cx="1546" cy="260" r="3.5" fill="#6D28D9"/>
+    <circle cx="1546" cy="332" r="3.5" fill="#6D28D9"/>
+    <circle cx="1546" cy="404" r="3.5" fill="#6D28D9"/>
+    <circle cx="1546" cy="476" r="3.5" fill="#6D28D9"/>
+  </g>
+
+  <!-- Cashier Connectors (Amber #B45309) -->
+  <g fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1724" y1="728" x2="1664" y2="728"/>
+    <!-- Vertical trunk from UC1 (y=620) to UC4 (y=836) -->
+    <path d="M 1546 620 L 1654 620 Q 1664 620 1664 630 L 1664 826 Q 1664 836 1654 836 L 1546 836"/>
+    <line x1="1664" y1="692" x2="1546" y2="692"/>
+    <line x1="1664" y1="764" x2="1546" y2="764"/>
+    <circle cx="1546" cy="620" r="3.5" fill="#B45309"/>
+    <circle cx="1546" cy="692" r="3.5" fill="#B45309"/>
+    <circle cx="1546" cy="764" r="3.5" fill="#B45309"/>
+    <circle cx="1546" cy="836" r="3.5" fill="#B45309"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- USE CASE OVALS — SUPER ADMIN (3)                          -->
+  <!-- ========================================================= -->
+  <g filter="url(#ovalShadow)" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">
+    <rect x="374" y="232" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="636" y="265.5">Approve / Block Stores</text>
+
+    <rect x="374" y="309" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="636" y="342.5">Manage Subscription Plans</text>
+
+    <rect x="374" y="386" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <text x="636" y="419.5">View Platform Dashboard</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- USE CASE OVALS — STORE ADMIN (5)                          -->
+  <!-- ========================================================= -->
+  <g filter="url(#ovalShadow)" text-anchor="middle" font-size="15" font-weight="600" fill="#1E293B">
+    <rect x="374" y="534" width="524" height="52" rx="26" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <text x="636" y="565.5">Manage Store Profile</text>
+
+    <rect x="374" y="602" width="524" height="52" rx="26" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <text x="636" y="633.5">Manage Branches &amp; Employees</text>
+
+    <rect x="374" y="670" width="524" height="52" rx="26" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <text x="636" y="701.5">Manage Categories &amp; Products</text>
+
+    <rect x="374" y="738" width="524" height="52" rx="26" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <text x="636" y="769.5">View Store Analytics</text>
+
+    <rect x="374" y="806" width="524" height="52" rx="26" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <text x="606" y="837.5">Subscribe / Upgrade Plan</text>
+    <!-- Subtle Razorpay/Stripe tag -->
+    <rect x="738" y="820" width="136" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="806" y="836.5" font-size="11.5" font-weight="700" fill="#0F766E">Razorpay / Stripe</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- USE CASE OVALS — BRANCH MANAGER (4)                       -->
+  <!-- ========================================================= -->
+  <g filter="url(#ovalShadow)" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">
+    <rect x="1022" y="232" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="1284" y="265.5">Manage Branch Inventory</text>
+
+    <rect x="1022" y="304" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="1284" y="337.5">View Orders &amp; Refunds</text>
+
+    <rect x="1022" y="376" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="1284" y="409.5">Manage Branch Staff &amp; Customers</text>
+
+    <rect x="1022" y="448" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="1284" y="481.5">View Branch Reports</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- USE CASE OVALS — CASHIER (4)                              -->
+  <!-- ========================================================= -->
+  <g filter="url(#ovalShadow)" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">
+    <rect x="1022" y="592" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <text x="1284" y="625.5">Search Products &amp; Build Cart</text>
+
+    <rect x="1022" y="664" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <text x="1284" y="697.5">Create Order (POS Billing)</text>
+
+    <rect x="1022" y="736" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <text x="1284" y="769.5">Process Refund</text>
+
+    <rect x="1022" y="808" width="524" height="56" rx="28" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <text x="1284" y="841.5">Start / End Shift &amp; View Summary</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- UML ACTORS (clean styled stick figures in soft badges)    -->
+  <!-- ========================================================= -->
+
+  <!-- Actor 1: Super Admin (left top) -->
+  <g transform="translate(148, 337)" filter="url(#ovalShadow)">
+    <circle cx="0" cy="0" r="48" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.2"/>
+    <g stroke="#1E40AF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-18" r="9" fill="#DBEAFE"/>
+      <line x1="0" y1="-9" x2="0" y2="14"/>
+      <line x1="-18" y1="0" x2="18" y2="0"/>
+      <line x1="0" y1="14" x2="-14" y2="30"/>
+      <line x1="0" y1="14" x2="14" y2="30"/>
+    </g>
+    <rect x="-74" y="58" width="148" height="30" rx="8" fill="#1E40AF"/>
+    <text x="0" y="78" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">Super Admin</text>
+    <text x="0" y="106" fill="#64748B" font-size="11.5" font-weight="600" text-anchor="middle">Platform Owner</text>
+  </g>
+
+  <!-- Actor 2: Store Admin (left bottom) -->
+  <g transform="translate(148, 696)" filter="url(#ovalShadow)">
+    <circle cx="0" cy="0" r="48" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+    <g stroke="#0F766E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-18" r="9" fill="#CCFBF1"/>
+      <line x1="0" y1="-9" x2="0" y2="14"/>
+      <line x1="-18" y1="0" x2="18" y2="0"/>
+      <line x1="0" y1="14" x2="-14" y2="30"/>
+      <line x1="0" y1="14" x2="14" y2="30"/>
+    </g>
+    <rect x="-74" y="58" width="148" height="30" rx="8" fill="#0F766E"/>
+    <text x="0" y="78" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">Store Admin</text>
+    <text x="0" y="106" fill="#64748B" font-size="11.5" font-weight="600" text-anchor="middle">Business Owner</text>
+  </g>
+
+  <!-- Actor 3: Branch Manager (right top) -->
+  <g transform="translate(1772, 368)" filter="url(#ovalShadow)">
+    <circle cx="0" cy="0" r="48" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.2"/>
+    <g stroke="#6D28D9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-18" r="9" fill="#EDE9FE"/>
+      <line x1="0" y1="-9" x2="0" y2="14"/>
+      <line x1="-18" y1="0" x2="18" y2="0"/>
+      <line x1="0" y1="14" x2="-14" y2="30"/>
+      <line x1="0" y1="14" x2="14" y2="30"/>
+    </g>
+    <rect x="-82" y="58" width="164" height="30" rx="8" fill="#6D28D9"/>
+    <text x="0" y="78" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">Branch Manager</text>
+    <text x="0" y="106" fill="#64748B" font-size="11.5" font-weight="600" text-anchor="middle">Store Branch Lead</text>
+  </g>
+
+  <!-- Actor 4: Cashier (right bottom) -->
+  <g transform="translate(1772, 728)" filter="url(#ovalShadow)">
+    <circle cx="0" cy="0" r="48" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+    <g stroke="#B45309" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-18" r="9" fill="#FEF3C7"/>
+      <line x1="0" y1="-9" x2="0" y2="14"/>
+      <line x1="-18" y1="0" x2="18" y2="0"/>
+      <line x1="0" y1="14" x2="-14" y2="30"/>
+      <line x1="0" y1="14" x2="14" y2="30"/>
+    </g>
+    <rect x="-74" y="58" width="148" height="30" rx="8" fill="#B45309"/>
+    <text x="0" y="78" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">Cashier</text>
+    <text x="0" y="106" fill="#64748B" font-size="11.5" font-weight="600" text-anchor="middle">POS Counter Staff</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="52" y1="1028" x2="1868" y2="1028" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="52" y="1055" fill="#64748B" font-size="12">Point of Sale (POS) System with Razorpay Integration  •  4 Actors  •  16 Role Use Cases + JWT Authentication</text>
+  <text x="1868" y="1055" fill="#64748B" font-size="12" text-anchor="end">System Analysis &amp; UML Design — Presentation Edition (16:9)</text>
+</svg>

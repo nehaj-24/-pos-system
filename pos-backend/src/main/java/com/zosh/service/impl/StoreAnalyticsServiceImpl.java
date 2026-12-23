@@ -49,12 +49,52 @@ public class StoreAnalyticsServiceImpl implements StoreAnalyticsService {
 
     @Override
     public TimeSeriesDataDTO getSalesTrends(Long storeAdminId, String period) {
-    //        // Dummy data, replace with actual queries later
-    ////        List<TimeSeriesPointDTO> points = List.of(
-    ////                new TimeSeriesPointDTO("Week 1", BigDecimal.valueOf(4000)),
-    ////                new TimeSeriesPointDTO("Week 2", BigDecimal.valueOf(6200))
-    ////        );
-        return null;
+        LocalDateTime end = LocalDateTime.now();
+        LocalDateTime start;
+        List<TimeSeriesPointDTO> points = new ArrayList<>();
+
+        if ("daily".equalsIgnoreCase(period)) {
+            // Last 7 days
+            start = end.minusDays(6);
+            points = getDailySalesGraph(storeAdminId);
+        } else if ("weekly".equalsIgnoreCase(period)) {
+            // Last 12 weeks - group by week starting Monday
+            start = end.minusWeeks(12);
+            List<Order> orders = orderRepository.findAllByStoreAdminAndCreatedAtBetween(storeAdminId, start, end);
+            
+            // Group by week (Monday of each week)
+            Map<LocalDateTime, Double> weeklyGrouped = new java.util.LinkedHashMap<>();
+            for (Order order : orders) {
+                // Get Monday of the week
+                LocalDateTime monday = order.getCreatedAt().toLocalDate()
+                        .minusDays(order.getCreatedAt().getDayOfWeek().getValue() - 1)
+                        .atStartOfDay();
+                weeklyGrouped.merge(monday, 
+                    order.getTotalAmount() != null ? order.getTotalAmount().doubleValue() : 0.0, 
+                    Double::sum);
+            }
+            
+            points = weeklyGrouped.entrySet().stream()
+                    .sorted(Map.Entry.comparingByKey())
+                    .map(entry -> TimeSeriesPointDTO.builder()
+                            .date(entry.getKey())
+                            .totalAmount(entry.getValue())
+                            .build())
+                    .collect(Collectors.toList());
+            
+            System.out.println("📊 Weekly trends - Orders: " + orders.size() + ", Weeks: " + points.size());
+        } else if ("monthly".equalsIgnoreCase(period)) {
+            // Last 12 months
+            start = end.minusMonths(12);
+            points = getMonthlySalesGraph(storeAdminId);
+            System.out.println("📊 Monthly trends - Points: " + points.size());
+        }
+
+        System.out.println("📊 Sales trends for period: " + period + " - Data points: " + points.size());
+        return TimeSeriesDataDTO.builder()
+                .period(period)
+                .points(points)
+                .build();
     }
 
     @Override
@@ -72,13 +112,16 @@ public class StoreAnalyticsServiceImpl implements StoreAnalyticsService {
                         )
                 ));
 
-        return grouped.entrySet().stream()
+        List<TimeSeriesPointDTO> result = grouped.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
-                .map(entry -> new TimeSeriesPointDTO(
-                        entry.getKey().atDay(1).atStartOfDay(), // Convert YearMonth to LocalDateTime
-                        entry.getValue()
-                ))
+                .map(entry -> TimeSeriesPointDTO.builder()
+                        .date(entry.getKey().atDay(1).atStartOfDay())
+                        .totalAmount(entry.getValue())
+                        .build())
                 .collect(Collectors.toList());
+        
+        System.out.println("📊 Monthly sales - Total orders: " + orders.size() + ", Months: " + result.size());
+        return result;
     }
 
     @Override
@@ -86,7 +129,9 @@ public class StoreAnalyticsServiceImpl implements StoreAnalyticsService {
 //        return null;
         LocalDateTime end = LocalDateTime.now();
         LocalDateTime start = end.minusDays(6);
-        return orderRepository.getDailySales(storeAdminId, start, end);
+        List<TimeSeriesPointDTO> result = orderRepository.getDailySales(storeAdminId, start, end);
+        System.out.println("📊 Daily sales - Data points: " + result.size());
+        return result;
     }
 
     @Override

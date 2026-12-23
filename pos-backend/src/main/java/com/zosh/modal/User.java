@@ -1,6 +1,8 @@
 package com.zosh.modal;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.zosh.domain.UserRole;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -30,6 +32,7 @@ public class User {
     @NotBlank(message = "fullName is mandatory")
     private String fullName;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @Column(nullable = false, unique = true)
@@ -40,9 +43,11 @@ public class User {
     private String phone;
 
     @ManyToOne
+    @JsonIgnoreProperties({"storeAdmin", "hibernateLazyInitializer", "handler"})
     private Store store;
 
     @ManyToOne
+    @JsonIgnoreProperties({"store", "manager", "hibernateLazyInitializer", "handler"})
     private Branch branch;
 
     @Column(nullable = false)

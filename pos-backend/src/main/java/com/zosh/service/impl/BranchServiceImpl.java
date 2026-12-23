@@ -58,6 +58,8 @@ public class BranchServiceImpl implements BranchService {
         );
 
         // Check if current user is allowed
+        boolean isAdmin = currentUser.getRole() == UserRole.ROLE_ADMIN;
+
         boolean isStoreManager = currentUser.getRole() == UserRole.ROLE_STORE_MANAGER &&
                 currentUser.getStore() != null &&
                 currentUser.getStore().getId().equals(storeId);
@@ -66,7 +68,7 @@ public class BranchServiceImpl implements BranchService {
                 store.getStoreAdmin() != null &&
                 store.getStoreAdmin().getId().equals(currentUser.getId());
 
-        if (!isStoreManager && !isStoreAdmin) {
+        if (!isAdmin && !isStoreManager && !isStoreAdmin) {
             throw new UserException("You are not authorized to access this store's branches");
         }
 

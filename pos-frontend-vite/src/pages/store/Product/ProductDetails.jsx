@@ -1,7 +1,8 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tag, DollarSign, Package, Calendar, Barcode, Palette, Image as ImageIcon } from "lucide-react";
+import { Tag, IndianRupee, Package, Calendar, Barcode, Palette, Image as ImageIcon } from "lucide-react";
+import { getProductImageUrl } from "@/utils/productImage";
 
 const ProductDetails = ({ product }) => {
   if (!product) return null;
@@ -21,9 +22,9 @@ const ProductDetails = ({ product }) => {
         {product.image && (
           <div className="mb-6 flex justify-center">
             <div className="relative w-full max-w-md h-64 rounded-lg overflow-hidden border border-gray-200">
-              <img 
-                src={product.image} 
-                alt={product.name} 
+              <img
+                src={getProductImageUrl(product.image)}
+                alt={product.name}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -64,16 +65,16 @@ const ProductDetails = ({ product }) => {
 
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <DollarSign className="h-5 w-5 text-gray-500" />
+              <IndianRupee className="h-5 w-5 text-gray-500" />
               <div>
                 <div className="text-sm text-gray-500">Price</div>
                 <div className="font-medium">
                   <span className="text-lg font-bold text-emerald-700">
-                    ${product.sellingPrice?.toFixed(2) || product.price?.toFixed(2) || '0.00'}
+                    ₹{Number(product.sellingPrice ?? product.price ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                   {product.mrp && product.mrp > (product.sellingPrice || product.price) && (
                     <span className="ml-2 text-sm line-through text-gray-500">
-                      ${product.mrp.toFixed(2)}
+                      ₹{Number(product.mrp).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   )}
                 </div>

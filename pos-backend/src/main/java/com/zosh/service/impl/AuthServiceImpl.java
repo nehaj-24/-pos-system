@@ -21,6 +21,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,6 +29,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -55,6 +57,10 @@ public class AuthServiceImpl implements AuthService {
             throw new UserException("Email id already registered ");
         }
 
+        if(req.getRole() == null){
+            throw new UserException("Role is mandatory");
+        }
+
         if(req.getRole().equals(UserRole.ROLE_ADMIN)){
             throw new UserException("Role admin is not allowed");
         }
@@ -79,7 +85,12 @@ public class AuthServiceImpl implements AuthService {
 
 //        userEventProducer.userCreatedEvent(userDTO);
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken(savedUser.getEmail(), savedUser.getPassword());
+        GrantedAuthority authority = new SimpleGrantedAuthority(savedUser.getRole().toString());
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                savedUser.getEmail(),
+                null,
+                Collections.singletonList(authority)
+        );
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = jwtProvider.generateToken(authentication);
 
@@ -107,7 +118,7 @@ public class AuthServiceImpl implements AuthService {
 
         AuthResponse response = new AuthResponse();
         response.setTitle("Login success");
-        response.setMessage("Welcome Back" + username);
+        response.setMessage("Welcome Back " + username);
         response.setJwt(token);
         response.setUser(UserMapper.toDTO(user));
 

@@ -9,7 +9,9 @@ import com.zosh.modal.User;
 import com.zosh.payload.response.PaymentLinkResponse;
 import com.zosh.service.PaymentService;
 import com.zosh.service.UserService;
+import com.zosh.service.gateway.RazorpayService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +22,7 @@ public class PaymentController {
 
     private final PaymentService paymentService;
     private final UserService userService;
+    private final RazorpayService razorpayService;
 
 
 //    @PostMapping("/create")
@@ -56,5 +59,32 @@ public class PaymentController {
 //
 //    }
 
+    /**
+     * Razorpay webhook endpoint for payment notifications
+     * Public endpoint (permitAll in SecurityConfig) - no authentication required
+     * Verifies X-Razorpay-Signature against raw request body
+     */
+    @PostMapping("/razorpay-webhook")
+    public ResponseEntity<?> handleRazorpayWebhook(
+            @RequestBody String rawBody,
+            @RequestHeader("X-Razorpay-Signature") String signature) {
+        
+        try {
+            // Verify webhook signature
+            if (!razorpayService.verifyWebhookSignature(rawBody, signature)) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body("Invalid webhook signature");
+            }
 
+            // Process the webhook
+            paymentService.processRazorpayWebhook(rawBody);
+
+            return ResponseEntity.ok("Webhook processed successfully");
+        } catch (Exception e) {
+            // Log but don't expose internal errors
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Webhook processing failed");
+        }
+    }
 }
+

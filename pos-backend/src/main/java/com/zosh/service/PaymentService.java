@@ -20,13 +20,14 @@ public interface PaymentService {
      */
     PaymentDTO verifyPayment(PaymentVerifyRequest request) throws PaymentException;
 
+    /**
+     * Process Razorpay webhook event
+     * Verifies payment and updates subscription status
+     */
+    void processRazorpayWebhook(String rawBody) throws PaymentException;
 
     /**
      * Get all payments (admin)
      */
     Page<PaymentDTO> getAllPayments(Pageable pageable) throws UserException;
-
-
-
-
 }

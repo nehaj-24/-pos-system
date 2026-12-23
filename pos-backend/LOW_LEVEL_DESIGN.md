@@ -1395,20 +1395,20 @@ volumes:
 
 ```bash
 # Database
-DB_USERNAME=pos_user
-DB_PASSWORD=secure_password
+DB_USERNAME=your_database_user_here
+DB_PASSWORD=your_secure_database_password_here
 
 # JWT
-JWT_SECRET=your-256-bit-secret-key
+JWT_SECRET=your_minimum_256_bit_jwt_secret_key_here
 
 # Email
-MAIL_USERNAME=your-email@gmail.com
-MAIL_APP_PASSWORD=app-specific-password
+MAIL_USERNAME=your_email@domain.com
+MAIL_APP_PASSWORD=your_app_specific_email_password_here
 
 # Payment Gateways
-RAZORPAY_KEY_ID=rzp_test_xxxx
-RAZORPAY_KEY_SECRET=secret_xxxx
-STRIPE_API_KEY=sk_test_xxxx
+RAZORPAY_KEY_ID=rzp_test_your_key_id_here
+RAZORPAY_KEY_SECRET=your_razorpay_secret_key_here
+STRIPE_API_KEY=sk_test_your_stripe_key_here
 ```
 
 ---

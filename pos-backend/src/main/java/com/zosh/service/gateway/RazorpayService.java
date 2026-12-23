@@ -176,6 +176,58 @@ public class RazorpayService {
         }
     }
 
+    /**
+     * Verify Razorpay webhook signature using X-Razorpay-Signature header
+     * Uses HMAC SHA256 with webhook secret
+     * 
+     * @param rawBody The raw request body (string, NOT parsed JSON)
+     * @param signature The X-Razorpay-Signature header value
+     * @return true if signature is valid, false otherwise
+     */
+    public boolean verifyWebhookSignature(String rawBody, String signature) {
+        if (razorpayWebhookSecret == null || razorpayWebhookSecret.isEmpty()) {
+            log.error("Razorpay webhook secret not configured");
+            return false;
+        }
+
+        try {
+            String computed = computeHmacSha256(rawBody, razorpayWebhookSecret);
+            boolean isValid = computed.equals(signature);
+            
+            if (!isValid) {
+                log.warn("Webhook signature verification failed. Expected: {}, Got: {}", 
+                    computed, signature);
+            }
+            
+            return isValid;
+        } catch (Exception e) {
+            log.error("Error verifying webhook signature: {}", e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Compute HMAC SHA256 hash
+     * @param data The data to hash
+     * @param secret The secret key
+     * @return Hexadecimal hash string
+     */
+    private String computeHmacSha256(String data, String secret) throws Exception {
+        javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+        javax.crypto.spec.SecretKeySpec secretKey = new javax.crypto.spec.SecretKeySpec(
+            secret.getBytes(), 0, secret.getBytes().length, "HmacSHA256");
+        mac.init(secretKey);
+        
+        byte[] rawHmac = mac.doFinal(data.getBytes());
+        
+        // Convert bytes to hex string
+        StringBuilder sb = new StringBuilder();
+        for (byte b : rawHmac) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
+    }
+
     public boolean isValidPayment(String paymentId) {
         try {
 

@@ -223,6 +223,92 @@ public class PaymentServiceImpl implements PaymentService {
 
 
 
+    @Override
+    @Transactional
+    public void processRazorpayWebhook(String rawBody) throws PaymentException {
+        try {
+            JSONObject eventData = new JSONObject(rawBody);
+            String eventType = eventData.optString("event");
+            
+            log.info("Processing Razorpay webhook event: {}", eventType);
+
+            // Handle payment link completed event
+            if ("payment_link.completed".equals(eventType)) {
+                JSONObject payload = eventData.getJSONObject("payload");
+                JSONObject paymentLink = payload.getJSONObject("payment_link");
+                JSONObject payment = payload.getJSONObject("payment");
+
+                String paymentLinkId = paymentLink.optString("id");
+                String razorpayPaymentId = payment.optString("id");
+                long amountPaisa = payment.optLong("amount");
+                long amountRupees = amountPaisa / 100;
+                String currency = payment.optString("currency");
+
+                // Extract notes
+                JSONObject notes = payment.optJSONObject("notes");
+                if (notes == null) {
+                    throw new PaymentException("Payment notes not found in webhook");
+                }
+
+                Long paymentId = Long.parseLong(notes.optString("payment_id"));
+                Long subscriptionId = Long.parseLong(notes.optString("subscription_id"));
+
+                // 1. Find our Payment record
+                Payment paymentRecord = paymentRepository.findById(paymentId)
+                        .orElseThrow(() -> new PaymentException("Payment not found with ID: " + paymentId));
+
+                // 2. Check if already processed (idempotency)
+                if (paymentRecord.getStatus() == PaymentStatus.SUCCESS) {
+                    log.warn("Payment already marked as SUCCESS - ignoring duplicate webhook event. Payment ID: {}", paymentId);
+                    return;
+                }
+
+                // 3. Verify amount matches
+                if (amountRupees != paymentRecord.getAmount().longValue()) {
+                    log.error("Amount mismatch! Expected: {}, Received: {}", paymentRecord.getAmount(), amountRupees);
+                    throw new PaymentException("Payment amount does not match");
+                }
+
+                // 4. Verify currency is INR
+                if (!"INR".equals(currency)) {
+                    log.error("Invalid currency: {}", currency);
+                    throw new PaymentException("Invalid currency");
+                }
+
+                // 5. Find subscription
+                Subscription subscription = subscriptionRepository.findById(subscriptionId)
+                        .orElseThrow(() -> new PaymentException("Subscription not found with ID: " + subscriptionId));
+
+                // 6. Update Payment record
+                paymentRecord.setProviderPaymentId(razorpayPaymentId);
+                paymentRecord.setStatus(PaymentStatus.SUCCESS);
+                paymentRecord.setPaidAt(LocalDateTime.now());
+                paymentRepository.save(paymentRecord);
+
+                // 7. Update Subscription record
+                subscription.setPaymentStatus(PaymentStatus.SUCCESS);
+                subscription.setStatus(com.zosh.domain.SubscriptionStatus.ACTIVE);
+                subscriptionRepository.save(subscription);
+
+                // 8. Publish success event
+                publishPaymentSuccessEvent(paymentRecord);
+
+                log.info("✅ Payment processed successfully from webhook. Payment ID: {}, Subscription ID: {}", 
+                    paymentId, subscriptionId);
+
+            } else {
+                log.info("Ignoring webhook event type: {}", eventType);
+            }
+
+        } catch (PaymentException e) {
+            log.error("Payment exception processing webhook: {}", e.getMessage(), e);
+            throw e;
+        } catch (Exception e) {
+            log.error("Error processing Razorpay webhook: {}", e.getMessage(), e);
+            throw new PaymentException("Failed to process webhook: " + e.getMessage());
+        }
+    }
+
     // Helper methods
 
 

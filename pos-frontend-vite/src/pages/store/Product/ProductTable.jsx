@@ -1,7 +1,8 @@
 import React from 'react';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Edit, Trash2, Tag, DollarSign, Package, Eye } from "lucide-react";
+import { Edit, Trash2, Tag, IndianRupee, Package, Eye } from "lucide-react";
+import { getProductImageUrl } from "@/utils/productImage";
 import { useDispatch } from 'react-redux';
 import { deleteProduct } from '@/Redux Toolkit/features/product/productThunks';
 import { toast } from '@/components/ui/use-toast';
@@ -81,7 +82,7 @@ const ProductTable = ({ products, loading, onEdit, onView }) => {
           <TableHead>Product</TableHead>
           <TableHead>Category</TableHead>
           <TableHead>Price</TableHead>
-          
+
           <TableHead className="text-right">Actions</TableHead>
         </TableRow>
       </TableHeader>
@@ -89,18 +90,24 @@ const ProductTable = ({ products, loading, onEdit, onView }) => {
         {products.map((product) => (
           <TableRow key={product.id}>
             <TableCell>
-              
-                #{product.id}
-              
+
+              #{product.id}
+
             </TableCell>
             <TableCell>
-              {product.image && (
-                <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded-md" />
-              )}
+              <img
+                src={getProductImageUrl(product.image)}
+                alt={product.name}
+                className="w-12 h-12 object-cover rounded-md bg-gray-100"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = "/vite.svg";
+                }}
+              />
             </TableCell>
             <TableCell>
               <div className="space-y-1">
-                <div className="font-medium">{product.name.slice(0,70)}...</div>
+                <div className="font-medium">{product.name.slice(0, 70)}...</div>
                 <div className="text-sm text-gray-500 truncate max-w-xs">{product.description}</div>
               </div>
             </TableCell>
@@ -112,11 +119,11 @@ const ProductTable = ({ products, loading, onEdit, onView }) => {
             </TableCell>
             <TableCell>
               <div className="flex items-center gap-1">
-                <DollarSign className="h-4 w-4 text-gray-400" />
-                {product.price?.toFixed ? product.price.toFixed(2) : product.sellingPrice}
+                <IndianRupee className="h-4 w-4 text-gray-400" />
+                {Number(product.sellingPrice ?? product.price ?? 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </TableCell>
-            
+
             <TableCell className="text-right">
               <div className="flex justify-end gap-2">
                 {onView && (

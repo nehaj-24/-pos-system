@@ -36,6 +36,8 @@ private Store store;
 
     private String phone;
 
+    @Column(nullable = false, columnDefinition = "DOUBLE DEFAULT 0")
+    private Double loyaltyPoints = 0.0;
 
     @Column(nullable = false, updatable = false)
     @CreationTimestamp

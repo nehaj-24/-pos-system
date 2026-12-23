@@ -36,7 +36,10 @@ export const login = createAsyncThunk(
       return data;
     } catch (err) {
       console.error("Login error:", err);
-      return rejectWithValue(err.response?.data?.message || "Login failed");
+      const message = !err.response
+        ? "Cannot reach backend server (http://localhost:5000). Please start the backend in IntelliJ IDEA."
+        : err.response?.data?.message || "Login failed";
+      return rejectWithValue(message);
     }
   }
 );

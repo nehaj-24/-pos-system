@@ -12,6 +12,10 @@ export const getUserProfile = createAsyncThunk('user/getProfile', async (token, 
     return res.data;
   } catch (err) {
     console.error('Get user profile error:', err);
+    if (err.response?.status === 401 || err.response?.status === 403) {
+      localStorage.removeItem('jwt');
+      localStorage.removeItem('token');
+    }
     return rejectWithValue(err.response?.data?.message || 'Failed to fetch profile');
   }
 });

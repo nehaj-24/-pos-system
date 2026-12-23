@@ -45,9 +45,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         Branch branch = null;
 
-        if (dto.getRole() == UserRole.ROLE_BRANCH_MANAGER) {
+        if (dto.getRole() == UserRole.ROLE_BRANCH_MANAGER || dto.getRole() == UserRole.ROLE_BRANCH_CASHIER) {
             if (dto.getBranchId() == null) {
-                throw new IllegalArgumentException("Branch ID is required for Branch Manager role.");
+                throw new IllegalArgumentException("Branch ID is required for Branch Manager / Cashier role.");
             }
 
             branch = branchRepository.findById(dto.getBranchId())
@@ -92,6 +92,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employee.setPassword(passwordEncoder.encode(employee.getPassword()));
         employee.setBranch(branch);
+        employee.setStore(branch.getStore());
 
         User isExist=userRepository.findByEmail(employee.getEmail());
         if(isExist!=null){
@@ -142,11 +143,19 @@ public class EmployeeServiceImpl implements EmployeeService {
     public List<User> findStoreEmployees(Long storeId, UserRole role) throws Exception {
         Store store = storeRepository.findById(storeId)
                 .orElseThrow(() -> new ResourceNotFoundException("Store not found with ID: " + storeId));
-        return userRepository.findByStoreAndRoleIn(store, List.of(
+        List<User> employees = userRepository.findByStoreAndRoleIn(store, List.of(
                 UserRole.ROLE_STORE_ADMIN,
+                UserRole.ROLE_STORE_MANAGER,
+                UserRole.ROLE_BRANCH_ADMIN,
                 UserRole.ROLE_BRANCH_MANAGER,
-                UserRole.ROLE_STORE_MANAGER
+                UserRole.ROLE_BRANCH_CASHIER
         ));
+        if (role != null) {
+            return employees.stream()
+                    .filter(u -> u.getRole() == role)
+                    .collect(Collectors.toList());
+        }
+        return employees;
     }
 
     @Override

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Edit, Trash2, Tag, DollarSign, Package, Eye } from "lucide-react";
+import { Edit, Trash2, Tag, IndianRupee, Package, Eye } from "lucide-react";
+import { getProductImageUrl } from "@/utils/productImage";
 
 import { useSelector } from 'react-redux';
 
@@ -58,9 +59,15 @@ const LowStockProductTable = () => {
         {storeAlerts?.lowStockAlerts?.map((product) => (
           <TableRow key={product.id}>
             <TableCell>
-              {product.image && (
-                <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded-md" />
-              )}
+              <img
+                src={getProductImageUrl(product.image)}
+                alt={product.name}
+                className="w-12 h-12 object-cover rounded-md bg-gray-100"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/vite.svg";
+                }}
+              />
             </TableCell>
             <TableCell>
               <div className="space-y-1 ">
@@ -76,8 +83,8 @@ const LowStockProductTable = () => {
             </TableCell>
             <TableCell>
               <div className="flex items-center gap-1">
-                <DollarSign className="h-4 w-4 text-gray-400" />
-                {product.price?.toFixed ? product.price.toFixed(2) : product.sellingPrice}
+                <IndianRupee className="h-4 w-4 text-gray-400" />
+                {Number(product.sellingPrice ?? product.price ?? 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </TableCell>
           

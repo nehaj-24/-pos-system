@@ -100,8 +100,25 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<ProductDTO> searchByKeyword(Long storeId , String query ) {
-        return productRepository.searchByKeyword(storeId, query)
-                .stream()
+        // Validate input
+        if (query == null || query.trim().isEmpty()) {
+            return getProductsByStoreId(storeId);
+        }
+        
+        // Trim and prepare search query
+        String searchQuery = query.trim().toLowerCase();
+        
+        // Search in repository with validation
+        List<Product> results = productRepository.searchByKeyword(storeId, searchQuery);
+        
+        // Additional client-side filtering for better accuracy
+        return results.stream()
+                .filter(product -> 
+                    product.getName().toLowerCase().contains(searchQuery) ||
+                    product.getDescription() != null && product.getDescription().toLowerCase().contains(searchQuery) ||
+                    product.getSku() != null && product.getSku().toLowerCase().contains(searchQuery) ||
+                    product.getBrand() != null && product.getBrand().toLowerCase().contains(searchQuery)
+                )
                 .map(ProductMapper::toDto)
                 .collect(Collectors.toList());
     }

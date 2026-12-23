@@ -1,5 +1,6 @@
 import { formatDate, getPaymentModeLabel } from "../data";
 import { styles } from "./pdfStyles";
+import { getProductImageUrl } from "@/utils/productImage";
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
 
 // Create PDF document
@@ -70,7 +71,14 @@ export const OrderPDF = ({ order }) => (
             <View key={item.id || index} style={styles.tableRow}>
               <View style={styles.tableCellImage}>
                 {item.product?.image ? (
-                  <Image src={item.product.image} style={styles.productImage} />
+                  <Image
+                    src={
+                      getProductImageUrl(item.product.image).startsWith("/")
+                        ? `${window.location.origin}${getProductImageUrl(item.product.image)}`
+                        : getProductImageUrl(item.product.image)
+                    }
+                    style={styles.productImage}
+                  />
                 ) : (
                   <View style={styles.imagePlaceholder}>
                     <Text style={styles.placeholderText}>

@@ -58,18 +58,18 @@ const Login = () => {
 
         const user = resultAction.payload.user;
 
-        console.log('Login success:', resultAction.payload.user.role)
-        dispatch(getUserProfile(resultAction.payload.jwt));
-
+        console.log('Login success:', user.role)
+        await dispatch(getUserProfile(resultAction.payload.jwt));
 
         // Redirect based on user role
         const userRole = user.role
-        if (userRole === 'ROLE_BRANCH_CASHIER') {
+        if (userRole === 'ROLE_ADMIN') {
+          navigate('/super-admin')
+        } else if (userRole === 'ROLE_BRANCH_CASHIER') {
           navigate('/cashier')
           dispatch(startShift(user.branchId))
-
         } else if (userRole === 'ROLE_STORE_ADMIN' || userRole === 'ROLE_STORE_MANAGER') {
-          navigate('/store')
+          navigate(user.storeId ? '/store' : '/auth/onboarding')
         } else if (userRole === 'ROLE_BRANCH_MANAGER' || userRole === 'ROLE_BRANCH_ADMIN') {
           navigate('/branch')
         } else {
@@ -100,23 +100,25 @@ const Login = () => {
     try {
       const resultAction = await dispatch(forgotPassword(forgotEmail))
       if (forgotPassword.fulfilled.match(resultAction)) {
+        setEmailSent(true)
         toast({
           title: "Success",
           description: "Password reset email sent!",
         })
       } else {
-        console.log("error", error)
+        const message = resultAction.payload || 'Failed to send reset email'
+        console.log("error", message)
         toast({
           title: "Error",
-          description: error || 'Failed to send reset email',
+          description: message,
           variant: "destructive",
         })
       }
-    } catch (error) {
-      console.log("error", error)
+    } catch (err) {
+      console.log("error", err)
       toast({
         title: "Error",
-        description: error || 'Failed to send reset email',
+        description: err?.message || 'Failed to send reset email',
         variant: "destructive",
       })
       return

@@ -4,6 +4,7 @@ import { Badge } from "../../../components/ui/badge";
 import { useDispatch } from "react-redux";
 import { useToast } from "../../../components/ui/use-toast";
 import { addToCart } from "../../../Redux Toolkit/features/cart/cartSlice";
+import { getProductImageUrl } from "@/utils/productImage";
 
 const ProductCard = ({ product }) => {
     const dispatch=useDispatch();
@@ -24,10 +25,16 @@ const ProductCard = ({ product }) => {
       onClick={() => handleAddToCart(product)}
     >
       <CardContent className="">
-        <div className="aspect-square bg-muted rounded-md mb-2 flex items-center justify-center">
-         
-            <img className="h-30 w-30 object-cover " src={product.image} alt="" />
-         
+        <div className="aspect-square bg-muted rounded-md mb-2 flex items-center justify-center overflow-hidden">
+          <img
+            className="h-full w-full object-cover"
+            src={getProductImageUrl(product.image)}
+            alt={product.name || "Product"}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "/vite.svg";
+            }}
+          />
         </div>
         <h3 className="font-medium text-sm truncate">{product.name}</h3>
         <p className="text-xs text-muted-foreground m">{product.sku}</p>

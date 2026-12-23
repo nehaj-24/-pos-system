@@ -9,7 +9,7 @@ server:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:asdfghjklpoiuytrewqzxcvbnmlkjhglpouhggfdsawqwertyyuiioplmnbvcxzasdfgh}
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   frontend:
     base-url: ${FRONTEND_URL:http://localhost:5173}
@@ -17,8 +17,8 @@ app:
 
 gemini:
   api:
-    key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_MODEL:gemini-1.5-flash}
+    key: ${GEMINI_API_KEY:AQ.AbRNRLJNTNAP-9qeQ8Pyb6-1RCPNqWux9h7lHDufflTIqNnlKQ}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
     url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta/models}
 
 cors:

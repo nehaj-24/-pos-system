@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:nehapos}}
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:nehapos_shops}}
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: ${SPRING_DATASOURCE_USERNAME:${DB_USERNAME:root}}
-    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:prashanth}}
+    password: ${DB_PASSWORD:prashanth}
 
   jpa:
     hibernate:
@@ -13,8 +13,8 @@ spring:
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
-    username: ${MAIL_USERNAME:}
-    password: ${MAIL_PASSWORD:}
+    username: ${MAIL_USERNAME:prashanthrao115@gmail.com}
+    password: ${MAIL_PASSWORD:chinnushwetha725991}
     properties:
       mail:
         smtp:
@@ -34,18 +34,18 @@ spring:
 
 razorpay:
   api:
-    key: ${RAZORPAY_API_KEY:}
-    secret: ${RAZORPAY_API_SECRET:}
-    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    key: ${RAZORPAY_API_KEY:rzp_test_TixyEprSNfs4Y9}
+    secret: ${RAZORPAY_API_SECRET:XE3W9O2luow7ubc22uueUHRD}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:6NZLrAWjmwOMifm6kKWYaWMqwT76_BguMad4nyVZ_S4}
   callback:
     base-url: ${FRONTEND_URL:http://localhost:5173}
 
 stripe:
   api:
-    key: ${STRIPE_API_KEY:}
-    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    key: ${STRIPE_API_KEY:sk_test_your_stripe_secret_key}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_your_stripe_webhook_secret}
   publishable:
-    key: ${STRIPE_PUBLISHABLE_KEY:}
+    key: ${STRIPE_PUBLISHABLE_KEY:pk_test_your_stripe_publishable_key}
 
 cors:
   allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:5000}

@@ -1,12 +1,37 @@
+
 import React from "react";
-import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Edit, Trash2, Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
 
 const EmployeeTable = ({ employees, onEdit, onDelete }) => {
-  if (!employees || employees.length === 0) {
-    return <div className="text-center py-8 text-gray-500">No employees found.</div>;
+  // Handle different API response formats.
+  const employeeList = Array.isArray(employees)
+    ? employees
+    : Array.isArray(employees?.employees)
+      ? employees.employees
+      : Array.isArray(employees?.content)
+        ? employees.content
+        : Array.isArray(employees?.data)
+          ? employees.data
+          : Array.isArray(employees?.data?.employees)
+            ? employees.data.employees
+            : [];
+
+  if (employeeList.length === 0) {
+    return (
+      <div className="text-center py-8 text-gray-500">
+        No employees found.
+      </div>
+    );
   }
 
   return (
@@ -21,41 +46,53 @@ const EmployeeTable = ({ employees, onEdit, onDelete }) => {
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
+
         <TableBody>
-          {employees.map((employee) => (
-            <TableRow key={employee.id}>
-              <TableCell className="font-medium">{employee.fullName}</TableCell>
+          {employeeList.map((employee, index) => (
+            <TableRow key={employee.id ?? index}>
+              <TableCell className="font-medium">
+                {employee.fullName || employee.name || "N/A"}
+              </TableCell>
+
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <Mail className="h-4 w-4 text-gray-500" />
-                  <span>{employee.email}</span>
+                  <span>{employee.email || "N/A"}</span>
                 </div>
+
                 <div className="flex items-center space-x-2">
                   <Phone className="h-4 w-4 text-gray-500" />
-                  <span>{employee.phone}</span>
+                  <span>{employee.phone || "N/A"}</span>
                 </div>
               </TableCell>
-              <TableCell>{employee.role}</TableCell>
+
+              <TableCell>
+                {employee.role?.replace("ROLE_", "") || "N/A"}
+              </TableCell>
+
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <MapPin className="h-4 w-4 text-gray-500" />
-                  <span>{employee.branch?.name}</span>
+                  <span>
+                    {employee.branch?.name || employee.branchName || "N/A"}
+                  </span>
                 </div>
               </TableCell>
+
               <TableCell className="text-right">
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => onEdit(employee)}
+                  onClick={() => onEdit?.(employee)}
                 >
                   <Edit className="h-4 w-4" />
                 </Button>
+
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => {
-                    onDelete(employee.id);
-                    toast.success("Employee deleted successfully!");
+                    onDelete?.(employee.id);
                   }}
                   className="text-red-600 hover:text-red-800"
                 >

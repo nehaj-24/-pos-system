@@ -1,6 +1,7 @@
 package com.zosh.modal;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.zosh.domain.StoreStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -28,6 +29,7 @@ public class Store {
     private String brand;
 
     @OneToOne
+    @JsonIgnoreProperties({"store", "branch", "password", "hibernateLazyInitializer", "handler"})
     private User storeAdmin;
 
     private LocalDateTime createdAt;

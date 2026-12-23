@@ -18,7 +18,7 @@ import java.util.Set;
 @Service
 public class JwtProvider {
 
-    @Value("${app.jwt.secret:asdfghjklpoiuytrewqzxcvbnmlkjhglpouhggfdsawqwertyyuiioplmnbvcxzasdfgh}")
+    @Value("${app.jwt.secret}")
     private String jwtSecret;
 
     @Value("${app.jwt.expiration-ms:86400000}")

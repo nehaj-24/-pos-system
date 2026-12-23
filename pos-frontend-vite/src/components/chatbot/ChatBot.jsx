@@ -202,7 +202,7 @@ const ChatBot = () => {
       {
         role: "model",
         content:
-          "👋 Hello! I'm **POS Copilot**, your real-time AI assistant powered by Google Gemini. How can I help you with your store, products, orders, or POS operations today?",
+          "👋 Hello! I'm **POS Copilot**, your in-app AI assistant. How can I help you with your store, products, orders, or POS operations today?",
       },
     ];
   });
@@ -400,7 +400,9 @@ const ChatBot = () => {
                 <div className="flex items-center gap-2">
                   <h3 className="font-semibold text-sm tracking-wide">POS Copilot</h3>
                   <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[10px] font-medium bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
-                    Gemini AI
+                    {backendStatus?.model && backendStatus.model.includes("built-in")
+                      ? "Smart Help"
+                      : "Gemini AI"}
                   </span>
                 </div>
                 <p className="text-[11px] text-emerald-100/80">
@@ -441,18 +443,16 @@ const ChatBot = () => {
               return (
                 <div
                   key={index}
-                  className={`flex items-start gap-2.5 ${
-                    isUser ? "flex-row-reverse" : "flex-row"
-                  }`}
+                  className={`flex items-start gap-2.5 ${isUser ? "flex-row-reverse" : "flex-row"
+                    }`}
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 ${
-                      isUser
-                        ? "bg-primary text-primary-foreground"
-                        : msg.isError
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 ${isUser
+                      ? "bg-primary text-primary-foreground"
+                      : msg.isError
                         ? "bg-destructive/20 text-destructive border border-destructive/30"
                         : "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
-                    }`}
+                      }`}
                   >
                     {isUser ? (
                       <User className="w-4 h-4" />
@@ -464,13 +464,12 @@ const ChatBot = () => {
                   </div>
 
                   <div
-                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm text-sm ${
-                      isUser
-                        ? "bg-primary text-primary-foreground rounded-tr-none"
-                        : msg.isError
-                        ? "bg-destructive/10 text-destructive-foreground border border-destructive/20 rounded-tl-none"
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm text-sm ${isUser
+                      ? "bg-primary text-primary-foreground rounded-tr-none"
+                      : msg.isError
+                        ? "bg-destructive/10 text-foreground border border-destructive/30 rounded-tl-none"
                         : "bg-card text-card-foreground border border-border/70 rounded-tl-none"
-                    }`}
+                      }`}
                   >
                     <FormattedMessage content={msg.content} />
 
